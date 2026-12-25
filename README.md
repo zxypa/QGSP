@@ -4,23 +4,6 @@
 
 [Method and equations](docs/method.md) · [Reproduction guide](docs/reproduction.md) · [Scenario settings](configs/scenarios.json)
 
-## How QGSP works
-
-A long residual history can contain many correlated features. QGSP learns a low-dimensional representation that emphasizes directions associated with changes in conditional quantiles. It estimates the interval endpoints jointly and adjusts their probability levels as new observations arrive.
-
-```mermaid
-flowchart LR
-    A["Past forecast errors"] --> B["Standardized lag and volatility features"]
-    B --> C["Quantile-guided spectral projection"]
-    C --> D["13 non-crossing residual quantiles"]
-    D --> E["Prediction interval"]
-    F["Point forecast"] --> E
-    E --> G["Coverage after observation"]
-    G -->|"Tail levels for the next step"| E
-```
-
-During fitting, local quantile spacings weight the threshold associations used to learn nine spectral directions. A non-crossing regression model then fits the residual quantiles with a weighted pinball loss. During prediction, the projection and regression coefficients stay fixed. The history and coverage feedback update after each observation.
-
 ## Quick start
 
 Use a fresh Python 3.11 environment. The core requires NumPy and PyTorch and runs on a CPU.
