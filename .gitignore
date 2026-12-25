@@ -14,3 +14,14 @@ results/
 *.pth
 *.ckpt
 *.log
+*.h5
+*.hdf5
+*.parquet
+*.pkl
+*.zip
+*.pdf
+*.tex
+*.xls
+logs/
+checkpoints/
+cache/

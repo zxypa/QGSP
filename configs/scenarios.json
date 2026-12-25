@@ -1,0 +1,233 @@
+{
+  "E01": {
+    "dataset": "Solar",
+    "forecaster": "GRU",
+    "series": 50,
+    "warm": 3900,
+    "history": 192,
+    "extra_lags": [],
+    "delay": 0,
+    "offset": 12640,
+    "test_start": 8408,
+    "test_stop": 13640,
+    "test_steps": 5232,
+    "directory": "reservoir_conformal_prediction/logs/base/solar/rnn/2025-07-16/17-55-58",
+    "sha256": {
+      "residuals.h5": "6782ea2c066e84b3afdd7c5fe727e2f257651268b0bdd2df7b060cf2416b080a",
+      "indices.npz": "8755f95714dfda42bf7e37d690d602b07e689451fdda7fb11af35e8d6c3daa4e"
+    }
+  },
+  "E02": {
+    "dataset": "Solar",
+    "forecaster": "ARIMA",
+    "series": 50,
+    "warm": 1500,
+    "history": 192,
+    "extra_lags": [],
+    "delay": 0,
+    "offset": 12628,
+    "test_start": 8416,
+    "test_stop": 13675,
+    "test_steps": 5259,
+    "directory": "reservoir_conformal_prediction/logs/base/solar/arima/2025-07-27/14-47-17",
+    "sha256": {
+      "residuals.h5": "a4ae42c0d34cf8d55d09476f4e1a08283ee0900c7b652735fa3316cd3eddc53b",
+      "indices.npz": "3b5ce13f115caf4e42972e992a65c52a17345a36b527676950395acdc18e718f"
+    }
+  },
+  "E03": {
+    "dataset": "Solar",
+    "forecaster": "Transformer",
+    "series": 50,
+    "warm": 5522,
+    "history": 192,
+    "extra_lags": [],
+    "delay": 0,
+    "offset": 12640,
+    "test_start": 8408,
+    "test_stop": 13640,
+    "test_steps": 5232,
+    "directory": "reservoir_conformal_prediction/logs/base/solar/transformer/2025-07-22/16-22-57",
+    "sha256": {
+      "residuals.h5": "cacc3a65906332e340e5abb00ce1b59e05e7def53901860851e7bcc28e22b817",
+      "indices.npz": "8755f95714dfda42bf7e37d690d602b07e689451fdda7fb11af35e8d6c3daa4e"
+    }
+  },
+  "E04": {
+    "dataset": "Beijing",
+    "forecaster": "GRU",
+    "series": 12,
+    "warm": 3200,
+    "history": 32,
+    "extra_lags": [],
+    "delay": 0,
+    "offset": 16845,
+    "test_start": 11211,
+    "test_stop": 18195,
+    "test_steps": 6984,
+    "directory": "reservoir_conformal_prediction/logs/base/beijing/rnn/2025-07-16/17-50-09",
+    "sha256": {
+      "residuals.h5": "1d54f8849d6c9ef4610a6f65b908e22518e89e7bdfc6f874246a78842dd424de",
+      "indices.npz": "8980b2bdee523fce03728eed418da4945702a5e7c45fb0baadc0086b77066fc8"
+    }
+  },
+  "E05": {
+    "dataset": "Beijing",
+    "forecaster": "ARIMA",
+    "series": 12,
+    "warm": 3800,
+    "history": 32,
+    "extra_lags": [],
+    "delay": 0,
+    "offset": 16833,
+    "test_start": 11219,
+    "test_stop": 18230,
+    "test_steps": 7011,
+    "directory": "reservoir_conformal_prediction/logs/base/beijing/arima/2025-07-24/04-12-06",
+    "sha256": {
+      "residuals.h5": "afb411c8c190723d47144f9b9c9a67b2ac63835e242ccd1a219a0d2911deb2dc",
+      "indices.npz": "fdc556bbd0e98568460d21755394d4bf89ce8cc9e0aa535c455025c15c6c7f1a"
+    }
+  },
+  "E06": {
+    "dataset": "Beijing",
+    "forecaster": "Transformer",
+    "series": 12,
+    "warm": 8045,
+    "history": 32,
+    "extra_lags": [],
+    "delay": 0,
+    "offset": 16845,
+    "test_start": 11211,
+    "test_stop": 18195,
+    "test_steps": 6984,
+    "directory": "reservoir_conformal_prediction/logs/base/beijing/transformer/2025-07-22/16-19-56",
+    "sha256": {
+      "residuals.h5": "bbd536513e81f1a03dad35b30d9a6b2dae2aa254a5d163b5d9352f7131a10ce3",
+      "indices.npz": "8980b2bdee523fce03728eed418da4945702a5e7c45fb0baadc0086b77066fc8"
+    }
+  },
+  "E07": {
+    "dataset": "Exchange",
+    "forecaster": "GRU",
+    "series": 8,
+    "warm": 1000,
+    "history": 96,
+    "extra_lags": [
+      112,
+      119
+    ],
+    "delay": 7,
+    "offset": 3663,
+    "test_start": 2415,
+    "test_stop": 3888,
+    "test_steps": 1473,
+    "directory": "reservoir_conformal_prediction/logs/base/exchange/rnn/2025-08-25/14-38-06",
+    "sha256": {
+      "residuals.h5": "2f0c18ebde45a7d3416a0c3612ba93ab343c9fb390690d3fb0d122308c30587a",
+      "indices.npz": "2a477083827684ac69cee9da20562812ae2c4abb7234eb005182729990035db7"
+    }
+  },
+  "E08": {
+    "dataset": "Exchange",
+    "forecaster": "ARIMA",
+    "series": 8,
+    "warm": 1000,
+    "history": 48,
+    "extra_lags": [],
+    "delay": 7,
+    "offset": 3648,
+    "test_start": 2416,
+    "test_stop": 3932,
+    "test_steps": 1515,
+    "directory": "reservoir_conformal_prediction/logs/base/exchange/arima/2025-08-25/14-42-35",
+    "sha256": {
+      "residuals.h5": "e29cf02157164e84548a3412e87ada86019d2e312375ef17420e61433e0c2406",
+      "indices.npz": "08e5925daf87288914471ee978ba69fd7f87e96c3892e9ff9a348b29cc06abf4"
+    }
+  },
+  "E09": {
+    "dataset": "Exchange",
+    "forecaster": "Transformer",
+    "series": 8,
+    "warm": 1000,
+    "history": 32,
+    "extra_lags": [
+      49,
+      112
+    ],
+    "delay": 7,
+    "offset": 3663,
+    "test_start": 2415,
+    "test_stop": 3888,
+    "test_steps": 1473,
+    "directory": "reservoir_conformal_prediction/logs/base/exchange/transformer/2025-08-25/14-40-48",
+    "sha256": {
+      "residuals.h5": "0e5a015ec724b387511712384d10cd6983a059449911f85be0cab426c424d124",
+      "indices.npz": "2a477083827684ac69cee9da20562812ae2c4abb7234eb005182729990035db7"
+    }
+  },
+  "E10": {
+    "dataset": "ACEA",
+    "forecaster": "GRU",
+    "series": 1,
+    "warm": 1000,
+    "history": 32,
+    "extra_lags": [
+      144,
+      148
+    ],
+    "delay": 6,
+    "offset": 65949,
+    "test_start": 43948,
+    "test_stop": 71415,
+    "test_steps": 27461,
+    "directory": "reservoir_conformal_prediction/logs/base/elec/rnn/2025-09-01/11-44-56",
+    "sha256": {
+      "residuals.h5": "973034b614af057df53beec91241d3adc2b55ac8aaae4a1ebe83a44ceb1584f0",
+      "indices.npz": "baa68cbff1d1625b4207e4d9333db2930e264cb5f9dad16898220f0555e909db"
+    }
+  },
+  "E11": {
+    "dataset": "ACEA",
+    "forecaster": "ARIMA",
+    "series": 1,
+    "warm": 1000,
+    "history": 32,
+    "extra_lags": [
+      137,
+      141
+    ],
+    "delay": 6,
+    "offset": 65946,
+    "test_start": 43950,
+    "test_stop": 71423,
+    "test_steps": 27472,
+    "directory": "reservoir_conformal_prediction/logs/base/elec/arima/2025-09-01/11-57-39",
+    "sha256": {
+      "residuals.h5": "62ee8f6110447e9238c6d12d507f5123c6da2435e2f0d208675bd678bb757360",
+      "indices.npz": "53f729e1dbbdccdd1a9a9a3a8b2ed3e12fdfa7392a8fc1b906e79417578f4970"
+    }
+  },
+  "E12": {
+    "dataset": "ACEA",
+    "forecaster": "Transformer",
+    "series": 1,
+    "warm": 3000,
+    "history": 32,
+    "extra_lags": [
+      140,
+      144
+    ],
+    "delay": 6,
+    "offset": 65949,
+    "test_start": 43948,
+    "test_stop": 71415,
+    "test_steps": 27461,
+    "directory": "reservoir_conformal_prediction/logs/base/elec/transformer/2025-09-01/11-54-31",
+    "sha256": {
+      "residuals.h5": "a30fed211c0f35f0c117581dac5ba2de5b170ab7135dfa9fdd3b1c1cdb459ac3",
+      "indices.npz": "baa68cbff1d1625b4207e4d9333db2930e264cb5f9dad16898220f0555e909db"
+    }
+  }
+}
