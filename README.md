@@ -6,7 +6,7 @@
 
 ## Quick start
 
-Use a fresh Python 3.11 environment. The core requires NumPy and PyTorch and runs on a CPU.
+Use a fresh Python 3.11 environment. 
 
 ```bash
 git clone https://github.com/zxypa/QGSP.git
