@@ -1,4 +1,16 @@
 __pycache__/
 *.py[cod]
 .venv/
+venv/
+.env
+.pytest_cache/
+data/
 results/
+*.csv
+*.xlsx
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.log

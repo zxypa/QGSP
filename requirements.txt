@@ -1,5 +1,2 @@
 numpy==1.26.4
 torch==2.4.1
-pandas==2.2.3
-tables==3.10.2
-PyYAML==6.0.2

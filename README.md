@@ -1,39 +1,54 @@
-# Spectral Projection Aligned with Residual Quantiles for Time-Series Conformal Prediction
+# Quantile-Guided Spectral Projection for Time Series Prediction Intervals
 
-SPARQ constructs prediction intervals around a point forecast using its residual history. During warm training it learns a density-weighted spectral projection of causal residual features and fits a non-crossing quantile head. At prediction time the representation stays fixed and adaptive conformal inference updates the queried tail probabilities after observing each response.
+## Introduction
 
-![SPARQ training and prediction workflow](assets/framework.png)
+Quantile-Guided Spectral Projection (QGSP) constructs prediction intervals around one-step point forecasts. It learns a nine-dimensional projection of residual history using associations with quantile thresholds, weighted by local quantile spacings. A non-crossing regression model estimates 13 conditional residual quantiles. After each observation, adaptive conformal inference adjusts the tail probabilities for the next interval.
 
-## Installation and data
+This repository contains the core algorithm in `qgsp.py` and a synthetic example in `demo.py`. Running the full paper experiments also requires the corresponding forecast residuals, observation masks, and evaluation splits. These artifacts are outside the scope of this release.
 
-Obtain the [official ResCP repository](https://github.com/RobertoNeglia/reservoir-conformal-prediction) with its data and forecast caches. From the SPARQ directory, the following commands assume the two repositories are siblings and the ResCP checkout is named `reservoir-conformal-prediction`.
+## Requirements
 
-```bash
-conda env create -f ../reservoir-conformal-prediction/environment.yaml
-conda activate rescp_env
-python -m pip install -r requirements.txt
-```
+The demo runs on a CPU. It was tested with Python 3.11, NumPy 1.26.4, and PyTorch 2.4.1.
 
-Keep the upstream directory layout. SPARQ uses its dataset readers, cached residuals, target masks, run configurations and split indices. Solar, Beijing air quality and Rome electricity use the upstream data directory. The Exchange benchmark uses the upstream tsl loader. Base forecasting models do not need retraining.
+## Installation
 
-## Reproducing results
-
-Run the Exchange–GRU test scenario for SPARQ and the Full-QR and PCA-QR ablations:
+Use a fresh Python environment for the installation.
 
 ```bash
-python main.py --rescp-root ../reservoir-conformal-prediction --scenario E07
+git clone https://github.com/zxypa/QGSP.git
+cd QGSP
+pip install -r requirements.txt
 ```
 
-Use `--scenario all` to evaluate all twelve combinations of the four datasets and GRU, Transformer and ARIMA. Use `--method SPARQ` for the proposed method alone. The default stage is the official test split. The other evaluation windows are available through `--stage confirm` and `--stage dev`.
+## Quick Start
 
-Each result row gives empirical coverage, mean interval width, Winkler score and the valid observation count. All methods target 90% coverage. The scenario configuration records the forecast cache, warm length, evaluation windows and selected lags. The main experiment reuses the frozen memory settings. The warm-only selection procedure is available as `models.selection.select_memory(ctx)`.
+```bash
+python demo.py
+```
 
-## Citation and acknowledgements
+The demo generates a time series with seasonal variation and changing noise levels using a fixed seed. It fits QGSP on 1,800 forecast errors, updates coverage feedback for 200 steps, and scores the final 1,000 intervals. It prints target coverage, empirical coverage, mean interval width, and the Winkler score. No data download is required.
 
-Please cite *Spectral Projection Aligned with Residual Quantiles for Time-Series Conformal Prediction* when using SPARQ. Publication details are pending.
+## Usage
 
-We thank Roberto Neglia, Andrea Cini, Michael M. Bronstein and Filippo Maria Bianchi for [ResCP: Reservoir Conformal Prediction for Time Series Forecasting](https://arxiv.org/abs/2510.05060), ICLR 2026. We use their benchmark organization, dataset loading and preprocessing conventions, forecast residual caches and split definitions. Please cite ResCP and the original data providers when using these benchmarks.
+Fit on historical errors computed as observations minus point forecasts. At each subsequent step, call `predict` before the observation arrives and `update` once it is available.
+
+```python
+from demo import make_series
+from qgsp import QGSP
+
+y, forecast = make_series()
+warm = 1800
+model = QGSP(history=32).fit(y[:warm] - forecast[:warm])
+
+for t in range(warm, len(y)):
+    lower, upper = model.predict(forecast[t])
+    model.update(y[t])
+```
+
+Residuals can have shape `(time,)` or `(time, series)`. Each prediction returns two arrays with one endpoint per series. The default target coverage is 90%. The projection and regression parameters remain fixed during online updates.
+
+An optional Boolean `mask` in `fit` or `update` marks valid training targets or coverage observations. Finite errors still enter the history. Use `NaN` for unavailable values, which contribute zero to the residual history and are excluded from supervision and feedback.
 
 ## License
 
-See [LICENSE](LICENSE) for the scope of the ResCP MIT notice and the status of the SPARQ code. Obtain third-party datasets and forecasting artifacts from their upstream distributors under their respective terms.
+The MIT notice applies to portions derived from ResCP. Rights to the original QGSP implementation remain reserved. See [LICENSE](LICENSE) for details.
